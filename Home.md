@@ -1,6 +1,67 @@
 Welcome to the BUPTGraduateThesisLatexTemplate wiki!
 
-- [使用说明](https://github.com/Jaakk0F/BUPTGraduateThesisLatexTemplate/wiki/%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E)
-- [常见问题](https://github.com/Jaakk0F/BUPTGraduateThesisLatexTemplate/wiki/%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98)
+本页面主要包含基本使用说明和常见问题。如有更多本页面中没有涵盖的问题，可以参考[ucasthesis wiki](https://github.com/mohuangrui/ucasthesis/wiki), [fduthesis wiki](https://github.com/stone-zeng/fduthesis/wiki), [thuthesis wiki](https://github.com/tuna/thuthesis/wiki)。
 
-如有更多的问题，可以参考[ucasthesis wiki](https://github.com/mohuangrui/ucasthesis/wiki), [fduthesis wiki](https://github.com/stone-zeng/fduthesis/wiki), [thuthesis wiki](https://github.com/tuna/thuthesis/wiki)。
+# 基本使用说明
+
+## 模板下载和使用
+
+1. 下载或者克隆本项目并压缩
+2. 当前该模板只支持[overleaf](https://www.overleaf.com/)进行编译，`Complier`注意选择`XeLaTeX`。直接上传项目压缩包
+3. 修改`main.tex`文件，按照模板要求填写相关信息
+4. 在`Chapters`下创建正文当中的章节内容，并将其引用加入到`main.tex`
+
+## 版本选择
+
+在`main.tex`当中`\documentclass`开头指定版本，关键参数主要包含下面几项:
+
+- 博士/硕士: `phd`是博士，`master`是硕士，二选一
+- 学术型/专业型: `phil`是学术型，`eng`是专业型，二选一
+- 电子版/印刷版: `electronic`是学术型，`print`是印刷版，二选一
+- 盲审版: 直接输入`blind`则启用，不输入则禁用
+
+当前模板当中的默认参数是`\documentclass[master,phil,*,electronic,*,blind]{buptthesis}`，对应的是`博士`、`学术型`、`电子版`以及`盲审版`。
+
+## 特殊操作
+
+1. 中英文图表标题：当前模板不支持对图片的注释说明。使用`\bicaption{中文标题}{English Caption}`指定中英文图表标题，使用`\caption{中文标题}`指定中文标题。
+
+# 常见问题
+
+## 电子版和印刷版的区别
+
+最终提交论文的时候，要求中文摘要、英文摘要、目录、各章节开头均从奇数页开始，印刷版会在生成的PDF当中插入必要的空白页，满足论文提交要求。电子版生成的PDF不会插入空白页。
+
+## 如何设置盲审版
+
+针对学校盲审论文的要求，本模板实现了盲审版，启用之后可以省略一些繁琐操作，具体包括：
+
+- 去掉创新性声明页、致谢以及作者学习经历页面
+- 清空答辩委员会名单
+- 隐藏博士硕士和学位类型，变成X士XX类型
+- 隐藏学号、作者和导师，变成20XXXXXXXX，匿名学生和匿名导师
+
+!注意，**对创新成果目录进行隐名处理需要自己额外编辑文件。**
+
+## 模板字体
+
+模板默认使用编译环境当中自带的字体进行编译，overleaf上面默认的宋体和黑体都是Fandol的，学校模板里面用的是Windows上面的中易宋体和中易黑体。本人之前直接用Fandol的字体是可以过学校格式审查的。如果需要替换成Windows当中的字体，可以按下面步骤：
+
+1. 找到Windows上面宋体(simsun.ttc)和黑体(simhei.ttf)将其上传到overleaf项目的resources文件夹下方。
+
+2. 在main.tex文件的\setmathfont{XITS Math}下方加入以下代码：
+```latex
+\setCJKmainfont[Path=./resources/,AutoFakeBold=true]{simsun.ttc}
+\setCJKfamilyfont{zhsong}[Path=./resources/,AutoFakeBold=true]{simsun.ttc}
+\setCJKfamilyfont{zhhei}[Path=./resources/,AutoFakeBold=true]{simhei.ttf}
+```
+
+如果遇到生僻字的情况，页可以按照上面步骤进行全局字体替换。
+
+## 双栏学院名
+
+默认学院名只有单行，如果像计算机学院（国家示范性软件学院）这样需要写两行机构，可以直接使用`\\`进行换行，示例如下:
+```latex
+institute = {计算机学院 \\（国家示范性软件学院）}
+instituteEN = {School of Computer Science \\ (National Pilot Software Engineering School)}
+```
