@@ -20,7 +20,7 @@ Welcome to the BUPTGraduateThesisLatexTemplate wiki!
 - 电子版/印刷版: `electronic`是学术型，`print`是印刷版，二选一
 - 盲审版: 直接输入`blind`则启用，不输入则禁用
 
-当前模板当中的默认参数是`\documentclass[master,phil,*,electronic,*,blind]{buptthesis}`，对应的是`博士`、`学术型`、`电子版`以及`盲审版`。
+当前模板当中的默认参数是`\documentclass[master,phil,*,electronic,*,blind]{buptthesis}`，对应的是`硕士`、`学术型`、`电子版`以及`盲审版`。
 
 ## 特殊操作
 
