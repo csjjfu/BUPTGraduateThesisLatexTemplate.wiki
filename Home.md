@@ -66,3 +66,47 @@ Welcome to the BUPTGraduateThesisLatexTemplate wiki!
 institute = {计算机学院 \\（国家示范性软件学院）}
 instituteEN = {School of Computer Science \\ (National Pilot Software Engineering School)}
 ```
+
+## 脚注样式
+
+目前支持两种样式的脚注，第一种脚注数量不能超过10个，否则会出错，默认激活第一种。两种形式样式如下：
+
+<img width="303" height="33" alt="第一种样式" src="https://github.com/user-attachments/assets/5e9d38a6-b57b-4e69-b594-c88a844f8326" /> 第一种样式
+
+<img width="263" height="31" alt="Image" src="https://github.com/user-attachments/assets/3259f92a-16f7-4e89-b3c6-5194146c0902" /> 第二种样式
+
+如果需要激活第二种样式，在cls文件里面找到下面代码，把default option下面的注释掉，advanced option下面取消注释就行。
+```latex
+%% Footnote
+%% !default option, for no more than 10 footnotes
+\RequirePackage{pifont}
+\renewcommand{\thefootnote}{\ding{\numexpr171+\value{footnote}}}
+
+%% !advanced option, for more than 10 footnotes
+% \RequirePackage{tikz}
+% \RequirePackage{graphics}
+% \RequirePackage{etoolbox}
+% \tikzset{circlednode/.style={
+%     circle,
+%     draw,
+%     inner sep=0.05ex,
+%     text depth=0ex,
+%     font=\normalfont,
+%     minimum size=1ex
+%     }
+% }
+% \newcommand*\circled[1]{%
+%     \ifnumcomp{#1}{>}{9}{% 
+%     % if > 9:
+%     \tikz[baseline=(char.base)]\node[circlednode] (char) {\addfontfeature{LetterSpace=-9.0}\scalebox{0.5}[1]{\bfseries#1}};}{%
+%     % if <= 9: 
+%     \tikz[baseline=(char.base)]\node[circlednode] (char) {#1};}%
+% }
+% \renewcommand{\thefootnote}{%
+%     \raisebox{0.25ex}{%
+%     \scalebox{0.7}{\protect\circled{%
+%             \arabic{footnote}}%
+%         }%
+%     }%
+% }
+```
