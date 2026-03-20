@@ -16,10 +16,10 @@ Welcome to the BUPTGraduateThesisLatexTemplate wiki!
 
 在`main.tex`当中`\documentclass`开头指定版本，关键参数主要包含下面几项:
 
-- 博士/硕士: `phd`是博士，`master`是硕士，二选一
-- 学术型/专业型: `phil`是学术型，`eng`是专业型，二选一
-- 电子版/印刷版: `electronic`是学术型，`print`是印刷版，二选一
-- 盲审版: 直接输入`blind`则启用，不输入则禁用
+1. 博士/硕士: `phd`是博士，`master`是硕士，二选一
+2. 学术型/专业型: `phil`是学术型，`eng`是专业型，二选一
+3. 电子版/印刷版: `electronic`是学术型，`print`是印刷版，二选一
+4. 盲审版: 直接输入`blind`则启用，不输入则禁用
 
 当前模板当中的默认参数是`\documentclass[master,phil,*,electronic,*,blind]{buptthesis}`，对应的是`硕士`、`学术型`、`电子版`以及`盲审版`。
 
@@ -37,12 +37,19 @@ Welcome to the BUPTGraduateThesisLatexTemplate wiki!
 
 针对学校盲审论文的要求，本模板实现了盲审版，启用之后可以省略一些繁琐操作，具体包括：
 
-- 去掉创新性声明页、致谢以及作者学习经历页面
-- 清空答辩委员会名单
-- 隐藏博士硕士和学位类型，变成X士XX类型
-- 隐藏学号、作者和导师，变成20XXXXXXXX，匿名学生和匿名导师
+1. 去掉创新性声明页、致谢以及作者学习经历页面
+2. 清空答辩委员会名单
+3. 隐藏博士硕士和学位类型，页眉和封面变成X士XX类型
+4. 隐藏学号、作者和导师，变成20XXXXXXXX，匿名学生和匿名导师
 
-!注意，**对创新成果目录进行隐名处理需要自己额外编辑文件。**
+⚠️ 注意，**对创新成果目录进行隐名处理需要自己额外编辑文件。**
+
+如果需要禁用第3点，可以在`buptthesis.cls`中将下面代码注释掉：
+```latex
+    \def\BUPT@value@degree{\BUPT@label@anonymousdegree} 
+    \def\BUPT@value@degreeEN{\BUPT@label@anonymousdegreeEN} 
+    \def\BUPT@value@degreemode{\BUPT@label@anonymousmode} 
+```
 
 ## 模板字体
 
@@ -57,7 +64,7 @@ Welcome to the BUPTGraduateThesisLatexTemplate wiki!
 \setCJKfamilyfont{zhhei}[Path=./resources/,AutoFakeBold=true]{simhei.ttf}
 ```
 
-如果遇到生僻字的情况，页可以按照上面步骤进行全局字体替换。
+如果遇到生僻字的情况，也可以按照上面步骤进行全局字体替换。
 
 ## 双栏学院名
 
