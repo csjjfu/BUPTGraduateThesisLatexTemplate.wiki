@@ -7,10 +7,12 @@ Welcome to the BUPTGraduateThesisLatexTemplate wiki!
 ## 模板下载和使用
 
 1. 下载或者克隆本项目并压缩
-2. 当前该模板只支持[overleaf](https://www.overleaf.com/)进行编译，`Complier`注意选择`XeLaTeX`。直接上传项目压缩包
+2. 直接上传项目压缩包[overleaf](https://www.overleaf.com/)上进行编译，`Complier`注意选择`XeLaTeX`
 3. 修改`main.tex`文件，按照模板要求填写相关信息
-4. 在`Chapters`下创建正文当中的章节内容，并将其引用加入到`main.tex`
+4. 在`Chapters`下创建正文当中的章节内容，并将其引用加入到`main.tex`当中，推荐每章一个tex文件
 5. 编译生成论文PDF文件，将该文件直接打包成zip上传到论无忧上进行格式检查
+
+⚠️ 本项目同时支持本地编译，推荐使用`TexLive`环境，编译器选择`XeLaTeX`。本地编译可能因操作系统、TeX 发行版及版本不同出现兼容问题，如遇报错可优先尝试 Overleaf。
 
 ## 版本选择
 
